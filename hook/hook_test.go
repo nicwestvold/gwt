@@ -217,10 +217,6 @@ if [[ "$1" == "0000000000000000000000000000000000000000" ]]; then
 
         if command -v mise &>/dev/null; then
             mise trust
-            if mise exec -- corepack --version &>/dev/null; then
-                mise exec -- corepack enable
-            fi
-
             if mise exec -- pnpm install; then
                 mise exec -- pnpm run build
             else

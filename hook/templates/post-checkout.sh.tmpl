@@ -33,10 +33,6 @@ if [[ "$1" == "0000000000000000000000000000000000000000" ]]; then
             exit 0
         fi
 {{- if .PackageManager}}
-        if command -v corepack &>/dev/null; then
-            corepack enable
-        fi
-
         if {{.PackageManager}} install; then
             {{.BuildCommand}}
         else
@@ -48,10 +44,6 @@ if [[ "$1" == "0000000000000000000000000000000000000000" ]]; then
         if command -v mise &>/dev/null; then
             mise trust
 {{- if .PackageManager}}
-            if mise exec -- corepack --version &>/dev/null; then
-                mise exec -- corepack enable
-            fi
-
             if mise exec -- {{.PackageManager}} install; then
                 mise exec -- {{.BuildCommand}}
             else
