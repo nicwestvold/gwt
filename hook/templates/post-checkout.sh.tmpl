@@ -33,7 +33,9 @@ if [[ "$1" == "0000000000000000000000000000000000000000" ]]; then
             exit 0
         fi
 {{- if .PackageManager}}
-        corepack enable
+        if command -v corepack &>/dev/null; then
+            corepack enable
+        fi
 
         if {{.PackageManager}} install; then
             {{.BuildCommand}}
@@ -46,7 +48,9 @@ if [[ "$1" == "0000000000000000000000000000000000000000" ]]; then
         if command -v mise &>/dev/null; then
             mise trust
 {{- if .PackageManager}}
-            mise exec -- corepack enable
+            if mise exec -- corepack --version &>/dev/null; then
+                mise exec -- corepack enable
+            fi
 
             if mise exec -- {{.PackageManager}} install; then
                 mise exec -- {{.BuildCommand}}
@@ -71,3 +75,6 @@ if [[ "$1" == "0000000000000000000000000000000000000000" ]]; then
     :
 {{- end}}
 fi
+
+# Setup is best-effort: never fail the checkout.
+exit 0
